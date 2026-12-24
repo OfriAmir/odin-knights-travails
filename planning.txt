@@ -1,0 +1,25 @@
+The objective: print out every coordinate from the shortest path between two coordinates in an 8x8 board.(0->7)
+Limitations: the object can only move 2 steps forward and 1 step to the side or 1 step forward and 2 steps to the side.
+
+One way to do that would be to make a graph of the possible movements of every coordinate, and search through the entire graph for paths and save the shortest one. That seems very inefficient.
+
+To get to a coordinate, you should be away from it, 2 squares horizontally and 1 vertically or vice versa.
+
+so if I need to get to 5,5, I need to first get to 3,4 or 4,3 or 6,7 o5 7,6 or 7,4 or 4,7 or 3,6 or 6,3
+
+If we call the target coordinate (a,b) and the possible start points (x,y), we can say that in all cases:
+|x-a| + |y-b| = 3
+
+we can also say that there are at most 8 possible pathes to get to a coordinate. either x is lower/higher than a in 2, and then y needs to be lower/higher than b in 1 (4 paths) or x is lower/higher than a in 1, and they y needs to be lowe/higher than b in 2 (4 more paths).
+
+if the target point is too close to the edge of the board, it can lose possible paths, getting to a minimum of 2 paths when at the corner of the board.
+
+so if 0 < a < 2 || 5 < a < 7, possible pathes (P) are reduced by 2. (can't move 2 steps to one side thus losing 2 paths)
+if a = 0 || a = 7, P is reduced by 4 (can't move both 1 and 2 steps to one side thus losing 4 paths)
+
+Same with b:
+if 0 < b < 2 || 5 < b < 7, P is reduced by 2.
+if b = 0 || b = 7, P is reduced by 4
+
+
+So I can go through the board, and for every square check if |x-a| + |y-b| = 3, if not, keep moving until I get to the one that obeys the rule. if I go with breadth first search traversal, the first match should be the shortest path.
