@@ -42,22 +42,8 @@ function knightMoves(start, end){
                 return returnPath
             } else {
                 pathsQueue.push(returnPath)
-                // const returnMoves = [...moves, coord]
-                // //This is depth traversal... should be breadth.
-                // knightMoves(coord, end, returnMoves)
             }            
         }
-        // nextSteps.forEach(coord => {
-        //     const returnPath = [...path, coord]
-        //     if (coord[0] === end[0] && coord[1] === end[1]){
-        //         return returnPath
-        //     } else {
-        //         pathsQueue.push(returnPath)
-        //         // const returnMoves = [...moves, coord]
-        //         // //This is depth traversal... should be breadth.
-        //         // knightMoves(coord, end, returnMoves)
-        //     }
-        // })
         
         const nextPath = pathsQueue.shift()
         const nextCoord = nextPath.at(-1)
@@ -65,8 +51,10 @@ function knightMoves(start, end){
         return innerKnightMoves(nextCoord, end, nextPath, pathsQueue)
     }
 
-
-    return innerKnightMoves(start, end)
+    const movesArr = innerKnightMoves(start, end)
+    console.log(`You made it in ${movesArr.length - 1} moves! Here's your path:`)
+    movesArr.forEach(move => console.log(move))
+    return movesArr
 }
 
-console.log(knightMoves([3,3], [0,0]))
+knightMoves([7,7], [0,0])
